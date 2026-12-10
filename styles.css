@@ -1,7 +1,19 @@
+/* ===== Site-wide styles ===== */
+
 /* Apply the same base font and outer spacing to the whole page. */
+html {
+    background-color: #d9dee4;
+}
+
 body {
     font-family: Arial, sans-serif; /* Use Arial, or a similar sans-serif font if Arial is unavailable. */
-    margin: 20px 20px 20px 220px; /* Shift the page right while keeping space at the edges. */
+    margin: 20px auto;
+    max-width: 1280px;
+}
+
+img {
+    height: auto;
+    max-width: 100%;
 }
 
 /* Place the project title and its logo side by side and align them vertically. */
@@ -20,15 +32,21 @@ body {
 
 /* Add space inside the header and draw a divider below it. */
 header {
+    background-color: #e8f4fc;
     box-sizing: border-box;
     max-width: 1280px;
     padding: 10px; /* Keep the header contents 10 pixels away from its edges. */
-    border-bottom: 1px solid black; /* Draw a thin black line along the bottom of the header. */
+    border-bottom: 1px solid #b5d3e4; /* Separate the header from the page content. */
 }
 
 /* Add a small amount of padding space around the navigation list. */
 .menu {
     padding: 5px; /* Keep the list items 5 pixels away from the list's edges. */
+}
+/* hides mobile menu button that contains navigation links */
+.menu-toggle,
+nav[hidden] {
+    display: none;
 }
 
 .menu li {
@@ -45,7 +63,19 @@ header {
 
 /* uses selector to add a hover effect to text. */
 .menu a:hover {
-    background-color: lightgray; /* Show a light gray background when the pointer is over a link. */
+    background-color: #d1e8f7; /* Highlight hovered navigation links with a deeper blue. */
+}
+
+.term-toggle {
+    background: transparent;
+    border: 0;
+    color: #1f70b5;
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+    padding: 0;
+    text-align: left;
+    text-decoration: underline;
 }
 
 /* Separate the main content from the header and give it room inside its edges. */
@@ -61,6 +91,10 @@ main {
     margin: 10px 0 25px; /* Add 10 pixels above and 25 pixels below the table, with no side margin. */
     max-width: 100%; /* Prevent the table from becoming wider than its containing element. */
     width: 500px; /* Set the table's preferred width to 500 pixels. */
+}
+
+.key-concepts-table {
+    width: 100%;
 }
 
 /* Place the contents table beside its image gallery on wider screens. */
@@ -97,19 +131,59 @@ main {
     width: 100%;
 }
 
-/* Stack the table and gallery on narrow screens and restore compact page margins. */
-@media (max-width: 760px) {
-    body {
-        margin-left: 20px;
-    }
+.topic-image {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
 
-    .contents-layout {
-        grid-template-columns: 1fr;
-    }
+/* adds a zoom hover icon   */
+img[role="button"],
+.topic-image img,
+.contents-gallery img,
+img.concept-image,
+.concept-image img {
+    cursor: zoom-in;
+}
+/* lightbox is used to styling the enlarged images when clicked */
+.image-lightbox {
+    background: transparent;
+    border: 0;
+    max-height: calc(100vh - 2rem);
+    max-width: calc(100vw - 2rem);
+    overflow: visible;
+    padding: 0;
+}
 
-    .contents-gallery {
-        max-width: 600px;
-    }
+
+
+.image-lightbox::backdrop {
+    background: rgb(0 0 0 / 80%);
+}
+
+.image-lightbox img {
+    display: block;
+    height: auto;
+    max-height: calc(100vh - 2rem);
+    max-width: calc(100vw - 2rem);
+    object-fit: contain;
+    width: auto;
+}
+
+.lightbox-close {
+    background: #000;
+    border: 0;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.75rem;
+    line-height: 1;
+    padding: 4px 8px;
+    position: absolute;
+    right: 4px;
+    top: 4px;
 }
 
 .contents-table th,
@@ -123,11 +197,11 @@ main {
     background-color: #f0f0f0; /* Shade heading cells light gray to distinguish them from data cells. */
 }
 
-/* Limit concept images to 400 pixels wide while allowing them to shrink on smaller screens. */
+/* Allow concept images and figures to grow to 600 pixels while shrinking on smaller screens. */
 .concept-image {
-    height: auto; /* Adjust the height with the width so the image keeps its proportions. */
-    max-width: 100%; /* Let the image shrink if its container is narrower than 400 pixels. */
-    width: 400px; /* Set the image's preferred display width to 400 pixels. */
+    height: auto;
+    max-width: 100%;
+    width: 600px;
 }
 
 /* Separate the footer from the main content and draw a divider above it to highlight seperation of sections. */
@@ -139,9 +213,9 @@ footer {
     border-top: 1px solid black; /* Draw a thin black line along the top of the footer. */
 }
 
-/* Milestone 2 Quiz CSS */
+/* ===== Quiz styles ===== */
 
-/* These rules style the quiz elements created by quiz.js. */
+/* These rules style the quiz elements created by main-scripts.js. */
 #quiz fieldset {
     border: 0; /* Remove the default box so each question looks like a simple group. */
     margin: 0 0 20px; /* Separate one question from the next. */
@@ -198,4 +272,132 @@ footer {
 /* Keep the question and answer lines close together within each review item. */
 #quiz .answer-review p {
     margin: 4px 0;
+}
+
+/* ===== Responsive design ===== */
+
+/* Milestone 3 Media Queries for responsive design */
+@media (max-width: 1024px) {
+    .menu-toggle {
+        display: inline-block;
+        font: inherit;
+        padding: 8px 12px;
+    }
+
+    .menu li {
+        display: block;
+        margin-right: 0;
+    }
+
+    .menu a {
+        display: block;
+        font-size: 1rem;
+        padding: 8px 10px;
+    }
+}
+
+/* Responsive design built with Ipad in mind. covers screen sizes between 760px and 1024px  */
+@media (min-width: 761px) and (max-width: 1024px) {
+    body {
+        margin: 20px 32px;
+    }
+
+    .topic-image img {
+        display: block;
+        height: auto;
+        max-width: 100%;
+    }
+
+    .contents-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contents-gallery {
+        max-width: 600px;
+    }
+}
+
+@media (min-width: 900px) and (max-width: 1024px) {
+    .contents-layout {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+}
+
+/* media query used to change webpage layout on screens smaller than 760 px (common phone screens) */
+@media (max-width: 760px) {
+    /* main content margins and title image are resized for small screens */
+    body {
+        margin: 20px;
+    }
+
+    #project-title img {
+        height: 64px;
+    }
+
+    /* topic images now adjust to small screens */
+    .topic-image img {
+        display: block;
+        height: auto;
+        max-width: 100%;
+    }
+
+    .contents-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contents-gallery {
+        max-width: 600px;
+    }
+
+    .key-concepts-table {
+        table-layout: fixed;
+    }
+
+    .key-concepts-table th,
+    .key-concepts-table td {
+        overflow-wrap: anywhere;
+        padding: 6px 8px;
+    }
+
+    .key-concepts-table th:first-child,
+    .key-concepts-table td:first-child {
+        width: 7rem;
+    }
+/* Quiz CSS was adjusted for small screens for better accessibility and seperation of choices 
+    Accounts for fat fingering **/
+    #quiz fieldset > label {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-height: 44px;
+        padding: 4px 0;
+    }
+
+    #quiz input[type="text"] {
+        box-sizing: border-box;
+        max-width: 100%;
+        min-height: 44px;
+        width: min(20rem, 100%);
+    }
+
+    #quiz input[type="radio"],
+    #quiz input[type="checkbox"] {
+        flex: 0 0 auto;
+        height: 20px;
+        width: 20px;
+    }
+
+    #quiz button {
+        margin: 4px 8px 4px 0;
+        min-height: 44px;
+        padding: 8px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    #quiz button {
+        margin-right: 0;
+        width: 100%;
+    }
 }

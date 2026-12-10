@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Research Project</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="main-scripts.js" defer></script>
 </head>
 <body>
     <!-- Shared site title and navigation links. appears on all pages and contains clickable inline list of links that point to other pages -->
@@ -13,7 +14,8 @@
             <img  src="images/titleimage.png" 
             alt="Collection of web browser logos">
         </h1>
-        <nav> <!--semantic tag highlights this a navigation bar-->
+        <button class="menu-toggle" type="button">Menu</button>
+        <nav id="site-navigation"> <!--semantic tag highlights this a navigation bar-->
             <ul class="menu">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="topic1.html">History of the Web Browser</a></li>
@@ -65,10 +67,16 @@
                 </tbody>
             </table>
             <div class="contents-gallery">
-                <img src="images/stockbrowsing.png">
-                <img src="images/peoplebrowsing.jpg">
+                <img src="images/stockbrowsing.png"
+                     alt="Two people using a laptop together">
+                <img src="images/peoplebrowsing.jpg"
+                     alt="A person using a smartphone beside a laptop outdoors">
             </div>
         </div>
+        <dialog class="image-lightbox" id="image-lightbox">
+            <button class="lightbox-close" type="button">×</button>
+            <img alt="">
+        </dialog>
 
         <!-- Introduce the research topic and summarize the site contents. -->
         <h2>Abstract</h2>

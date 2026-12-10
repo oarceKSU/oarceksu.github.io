@@ -1,0 +1,9 @@
+# Milestone 3: Final Research and Responsive Design
+
+This milestone focused on finalizing the research website and making it work well across desktop, tablet, and smartphone screens. I assumed the responsive design portion would be easier because the HTML, CSS, and JavaScript concepts from earlier assignments and the semester lessons had started to come together. The difficulty did not decrease as much as expected, though, because making the website responsive required fixing parts of the layout beyond just adding media queries.
+
+Most of the milestone changes were in `styles.css`. While testing in browser developer tools, I found that some topic images did not scale down correctly on smaller screens. Adding a single `max-width: 100%`-style rule fixed the overflow and would likely have gone unnoticed without small-screen testing. I also adjusted the contents layout, navigation, title image, and key-concept table so the content stacked or resized more naturally on tablets and phones.
+
+I added several features to improve the mobile experience. A Menu button on small screens hides the navigation until it is needed, and the links expand vertically when opened. I also created lightboxes for topic and gallery images so users can tap or click an image to view it larger instead of trying to read small details. On the Key Concepts page, definitions are hidden on smaller screens and appear when a term is clicked, reducing unnecessary scrolling on phones.
+
+The quiz required additional adjustments for touch screens. I changed the answer spacing, minimum input and radio/checkbox sizes, text-field width, and button sizing so users would have a larger target area and would be less likely to select the wrong answer or miss the input box by “fat fingering.” These changes helped the quiz remain usable and readable without changing the quiz's behavior.

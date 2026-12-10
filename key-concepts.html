@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Key Concepts | My Research Project</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="main-scripts.js" defer></script>
 </head>
 <body>
     <header>
@@ -12,7 +13,8 @@
             <img  src="images/titleimage.png" 
             alt="Collection of web browser logos">
         </h1>
-        <nav>
+        <button class="menu-toggle" type="button">Menu</button>
+        <nav id="site-navigation">
             <ul class="menu">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="topic1.html">History of the Web Browser</a></li>
@@ -27,7 +29,7 @@
     <main>
         <!-- project vocabulary and its definitions in a table. -->
         <h2>Key Concepts</h2>
-        <table class="contents-table" style="width: 100%;">
+        <table class="contents-table key-concepts-table">
             <thead>
                 <tr> <!--same concept as table of contents table however no links were used here.-->
                     <th scope="col">Terms</th>
@@ -36,47 +38,47 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>Web Browser</td>
-                    <td>A web browser is a software application that retrieves, interprets, and displays web content from servers around the world. 
+                    <td><button class="term-toggle" type="button">Web Browser</button></td>
+                    <td><div id="definition-web-browser">A web browser is a software application that retrieves, interprets, and displays web content from servers around the world.
                     It acts as the intermediary between users and the internet, translating code into the webpages we can read and interact with.
-                    A browser is like a translator and tour guide combined. It communicates with websites on your behalf and presents the information in a way you can understand.</td>
+                    A browser is like a translator and tour guide combined. It communicates with websites on your behalf and presents the information in a way you can understand.</div></td>
                 </tr>
                 <tr>
-                    <td>HTML</td>
-                    <td>Hypertext Markup Language provides the structure and organization of a webpage by defining elements such as headings, paragraphs, images, and links. 
+                    <td><button class="term-toggle" type="button">HTML</button></td>
+                    <td><div id="definition-html">Hypertext Markup Language provides the structure and organization of a webpage by defining elements such as headings, paragraphs, images, and links.
                     Every webpage relies on HTML as its foundational framework. HTML is like the blueprint or frame of a house. It determines where everything belongs, even though it 
-                    does not control how the house is decorated.</td>
+                    does not control how the house is decorated.</div></td>
                 </tr>
                 <tr>
-                    <td>CSS</td>
-                    <td>Cascading Style Sheets control the visual appearance of a webpage, including colors, fonts, spacing, and layout. CSS separates presentation from content, 
+                    <td><button class="term-toggle" type="button">CSS</button></td>
+                    <td><div id="definition-css">Cascading Style Sheets control the visual appearance of a webpage, including colors, fonts, spacing, and layout. CSS separates presentation from content,
                     making websites easier to maintain and adapt across devices. If HTML is the frame of a house, CSS is the paint, furniture, and interior design 
-                    that make the structure visually appealing</td>
+                    that make the structure visually appealing</div></td>
                 </tr>
                 <tr>
-                    <td>JavaScript</td>
-                    <td>JavaScript adds interactivity, logic, and dynamic functionality to webpages. Features such as animations, interactive forms, live notifications, and online applications 
-                    rely on JavaScript. JavaScript is like the electrical and automation system in a house. It makes things move, respond, and react when people interact with them.</td>
+                    <td><button class="term-toggle" type="button">JavaScript</button></td>
+                    <td><div id="definition-javascript">JavaScript adds interactivity, logic, and dynamic functionality to webpages. Features such as animations, interactive forms, live notifications, and online applications
+                    rely on JavaScript. JavaScript is like the electrical and automation system in a house. It makes things move, respond, and react when people interact with them.</div></td>
                 </tr>
                 <tr>
-                    <td>HTTPS</td>
-                    <td>Hypertext Transfer Protocol Secure protects data exchanged between a user's browser and a website through encryption. This helps prevent sensitive information, 
-                    such as passwords and credit card numbers, from being intercepted. HTTPS is like placing a letter inside a sealed envelope instead of sending it as a postcard that anyone can read.</td>
+                    <td><button class="term-toggle" type="button">HTTPS</button></td>
+                    <td><div id="definition-https">Hypertext Transfer Protocol Secure protects data exchanged between a user's browser and a website through encryption. This helps prevent sensitive information,
+                    such as passwords and credit card numbers, from being intercepted. HTTPS is like placing a letter inside a sealed envelope instead of sending it as a postcard that anyone can read.</div></td>
                 </tr>
                 <tr>
-                    <td>URL</td>
-                    <td>A Uniform Resource Locator is the unique address used to locate resources on the internet. Browsers use URLs to find and access specific webpages, images, or files.
-                    A URL works like a street address. Just as a delivery driver needs an address to find a house, a browser needs a URL to find a webpage.</td>
+                    <td><button class="term-toggle" type="button">URL</button></td>
+                    <td><div id="definition-url">A Uniform Resource Locator is the unique address used to locate resources on the internet. Browsers use URLs to find and access specific webpages, images, or files.
+                    A URL works like a street address. Just as a delivery driver needs an address to find a house, a browser needs a URL to find a webpage.</div></td>
                 </tr>
                 <tr>
-                    <td>TCP</td>
-                    <td>Transmission Control Protocol is a communication protocol that ensures data is delivered accurately, completely, and in the correct order between devices. If information is 
-                    lost during transmission, TCP requests it again. TCP is like sending a multi-page document through the mail and checking that every page arrives in the correct order before accepting delivery.</td>
+                    <td><button class="term-toggle" type="button">TCP</button></td>
+                    <td><div id="definition-tcp">Transmission Control Protocol is a communication protocol that ensures data is delivered accurately, completely, and in the correct order between devices. If information is
+                    lost during transmission, TCP requests it again. TCP is like sending a multi-page document through the mail and checking that every page arrives in the correct order before accepting delivery.</div></td>
                 </tr>
                 <tr>
-                    <td>SSL/TLS</td>
-                    <td>SSL/TLS is a cryptographic security protocol that encrypts internet traffic and verifies a website's identity. Modern websites use TLS to establish trust and protect user data during online communication.
-                    SSL/TLS is similar to checking a person's government-issued ID before sharing confidential information and then speaking through a secure, private phone line.</td>
+                    <td><button class="term-toggle" type="button">SSL/TLS</button></td>
+                    <td><div id="definition-ssl-tls">SSL/TLS is a cryptographic security protocol that encrypts internet traffic and verifies a website's identity. Modern websites use TLS to establish trust and protect user data during online communication.
+                    SSL/TLS is similar to checking a person's government-issued ID before sharing confidential information and then speaking through a secure, private phone line.</div></td>
                 </tr>
                 </tr>
             </tbody>

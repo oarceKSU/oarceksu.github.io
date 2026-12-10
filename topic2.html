@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Topic 2 | My Research Project</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="main-scripts.js" defer></script>
 </head>
 <body>
     <header>
@@ -12,7 +13,8 @@
         <img src="images/titleimage.png" 
              alt="Collection of web browser logos">
         </h1>
-        <nav>
+        <button class="menu-toggle" type="button">Menu</button>
+        <nav id="site-navigation">
             <ul class="menu">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="topic1.html">History of the Web Browser</a></li>
@@ -31,17 +33,54 @@
             <img class="concept-image" src="images/OIP.png"
                  alt="Simple diagram showing how a web browser works">
         </figure>
+        <dialog class="image-lightbox" id="image-lightbox">
+            <button class="lightbox-close" type="button">×</button>
+            <img alt="">
+        </dialog>
         <!-- Explain browser responsibilities, networking, and web technologies. -->
         <h2>Web Browser Concepts</h2>
         <h4>Web browsers are software applications that enable users to access, retrieve, and display content on the World Wide Web. They interpret and render HTML, CSS, and JavaScript to present web pages to users.</h4>
 
         <h2>Details</h2>
-        <p>A Web browser is a client side application. It uses HTTP and HTTPS to send requests to web servers over the internet. Web servers respond to these requests with a raw file containg HTML, CSS, and JavaScript. 
-        The web browser interprets this raw data and renders it into a visual display that can be viewed from the user's screen.</p>
-        <p>Web browsers use Uniform Resource Locator(URL) to locate specific webpages. The browser sends the URL to Domain Name System servers (DNS) to locate the IP address of the server that holds the web file. 
-        Web Browsers establish reliable connections to web servers using Transmission Control Protocol (TCP) or the more modern SSL/TLS.</p>
-        <p>A web browser uses HTML to understand the structure of a page, turning tags into elements like headings, paragraphs, images, and links. Web browsers also use CSS to apply visual styling like colors, fonts, spacing, layouts, and animations to the structured HTML content. 
-        Finally, JavaScript is used to add behaviors to the website, making the webpage interactive for the user. The browser combines these elements to render a complete, functional webpage on your screen </p>
+        <h3>How a Browser Finds a Website</h3>
+        <p>A web browser is a client-side software application that enables users to access and interact with resources on the World Wide Web. Common browsers include Google Chrome, Microsoft Edge, Mozilla Firefox, 
+            and Safari. When a user enters a URL or clicks a hyperlink, the browser initiates communication with a web server using the Hypertext Transfer Protocol (HTTP) or its secure version, HTTPS. HTTPS enhances security 
+            by encrypting data exchanged between the browser and server using SSL/TLS protocols, protecting sensitive information from interception. Before communication can occur, the browser must locate the server 
+            through the Domain Name System (DNS), which translates human-readable domain names, such as www.example.com, into IP addresses that computers use for network communication. Once the server's address is identified, 
+            the browser sends an HTTP request containing information about the desired resource.</p>
+        <figure class="concept-image" style="margin: 20px auto;">
+            <img src="images/Request-and-Response-Cycle.png"
+                 style="display: block; width: 600px; max-width: 100%; height: auto; margin: 0 auto;"
+                 alt="Diagram showing the request-and-response cycle between a browser and web server">
+            <figcaption style="text-align: center;">Request-and-response cycle between a browser and web server</figcaption>
+        </figure>
+        <figure class="concept-image" style="margin: 20px auto;">
+            <img src="images/dns_diagram.png"
+                 style="display: block; width: 600px; max-width: 100%; height: auto; margin: 0 auto;"
+                 alt="Example DNS Diagram">
+            <figcaption style="text-align: center;">Example DNS Diagram</figcaption>
+        </figure>
+        <h3>How the Browser Builds a Web Page</h3>
+        <p>The web server processes the request and responds with the necessary files, typically including HTML, CSS, JavaScript, images, fonts, videos, and other assets. The browser does not display these files directly. 
+            Instead, it interprets and processes them through several specialized components known as browser engines.The browser first parses the HTML document and constructs a Document Object Model (DOM), which is a tree-like 
+            representation of the webpage's structure and content. Next, the browser interprets CSS files to create a CSS Object Model (CSSOM) that defines the visual styling of page elements. The DOM and CSSOM are combined to 
+            create a Render Tree, which contains all visible elements that will appear on the screen. During the rendering process, the browser calculates the size and position of each element in a stage called layout (or reflow). 
+            It then paints pixels to the screen and composites multiple layers together to produce the final visual display. Modern browsers use graphics processing units (GPUs) to accelerate rendering and improve performance.</p>
+        <figure class="concept-image" style="margin: 20px auto;">
+            <img src="images/renderingpiepline.jpeg"
+                 style="display: block; width: 600px; max-width: 100%; height: auto; margin: 0 auto;"
+                 alt="Example DNS Diagram">
+            <figcaption style="text-align: center;">Rendering Pipeline</figcaption>
+        </figure>
+        <h3>JavaScript and Browser Features</h3>
+        <p>JavaScript adds interactivity and dynamic functionality to webpages. The browser's JavaScript engine executes scripts that can manipulate the DOM, respond to user actions, communicate with servers through APIs, update 
+            content without reloading the page, and create complex web applications. Technologies such as AJAX and Fetch APIs allow browsers to request additional data asynchronously, enabling responsive user experiences found in 
+            platforms like Gmail, YouTube, and social media sites.Modern browsers also provide features beyond page rendering, including local storage, cookie management, caching, password management, developer tools, and security 
+            mechanisms such as the Same-Origin Policy and Content Security Policy. These features help improve performance, user experience, and protection against malicious websites.</p>
+
+        <h3>The Browser as a Platform</h3>
+        <p>As a result, a web browser serves as far more than a simple viewer of web pages. It functions as a sophisticated software platform that communicates with web servers, interprets multiple web technologies, executes code, 
+            manages security, and transforms raw web resources into the interactive experiences users see and interact with every day. </p>
     </main>
     <footer>
         <p>This website is a class project for IT3203 Intro to Web Development.</p>
