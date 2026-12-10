@@ -75,7 +75,6 @@ nav[hidden] {
     font-weight: bold;
     padding: 0;
     text-align: left;
-    text-decoration: underline;
 }
 
 /* Separate the main content from the header and give it room inside its edges. */
@@ -366,6 +365,24 @@ footer {
 
     .key-concepts-table tbody td:nth-child(2) {
         font-size: 0.8rem;
+    }
+
+    .key-concepts-table thead {
+        display: none;
+    }
+
+    .key-concepts-table tbody tr {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .key-concepts-table tbody td {
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .key-concepts-table tbody td:first-child {
+        width: auto;
     }
 
 /* Quiz CSS was adjusted for small screens for better accessibility and seperation of choices 
