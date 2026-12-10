@@ -348,11 +348,11 @@ footer {
     .contents-gallery {
         max-width: 600px;
     }
-
+/* prevents long text from expanding columns on fixed layout */
     .key-concepts-table {
         table-layout: fixed;
     }
-
+/* Changes here apply to key concepts table definitions styling */
     .key-concepts-table th,
     .key-concepts-table td {
         overflow-wrap: anywhere;
@@ -363,6 +363,11 @@ footer {
     .key-concepts-table td:first-child {
         width: 7rem;
     }
+
+    .key-concepts-table tbody td:nth-child(2) {
+        font-size: 0.8rem;
+    }
+
 /* Quiz CSS was adjusted for small screens for better accessibility and seperation of choices 
     Accounts for fat fingering **/
     #quiz fieldset > label {
@@ -394,7 +399,7 @@ footer {
         padding: 8px 16px;
     }
 }
-
+/* used for submit and reset buttons on quiz for small iPhone screens */
 @media (max-width: 480px) {
     #quiz button {
         margin-right: 0;
