@@ -362,7 +362,7 @@ footer {
     .key-concepts-table td:first-child {
         width: 7rem;
     }
-/* changes added to stack definitions and terms on top of one another */
+
     .key-concepts-table tbody td:nth-child(2) {
         font-size: 0.8rem;
     }
@@ -370,7 +370,7 @@ footer {
     .key-concepts-table thead {
         display: none;
     }
-
+/* changes added to stack definitions and terms on top of one another */
     .key-concepts-table tbody tr {
         display: flex;
         flex-direction: column;
